@@ -1,0 +1,5 @@
+# Descanso na Rota
+
+SaaS de escala para frota pequena: descanso de 11 horas, pausas e janelas de restrição de carga da PRF conferidos antes de sair.
+
+Fonte do caso: PRF gov.br, 18/12/2026; análise de mercado de 22/12/2026. Demonstração: https://manoelvictord.github.io/descanso-na-rota/ Código: https://github.com/ManoelVictorD/descanso-na-rota

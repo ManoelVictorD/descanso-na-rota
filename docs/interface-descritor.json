@@ -1,0 +1,28 @@
+{
+  "nome": "descanso-na-rota",
+  "tipo_interface": "Nuvem/SaaS",
+  "secoes": [
+    "estrada",
+    "formulario",
+    "frota",
+    "veredito"
+  ],
+  "header_nav": "faixa-estrada",
+  "cards": {
+    "geometria": "grade-frota-3",
+    "raio": "12px",
+    "sombra": "leve",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "Trebuchet",
+    "corpo": "Verdana",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "20px",
+    "container": "1280px"
+  },
+  "grafico": "janelas-restricao",
+  "rolagem": "pagina-media"
+}
