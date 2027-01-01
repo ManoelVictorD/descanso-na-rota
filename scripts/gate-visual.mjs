@@ -176,7 +176,8 @@ try {
         .slice(0, 5)
         .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
       const alvosBaixos = [...document.querySelectorAll("button, summary, .arquivo")]
-        .filter((el) => el.getBoundingClientRect().height < 44)
+        .filter((el) => { const caixa = el.getBoundingClientRect();
+          return caixa.width > 0 && caixa.height > 0 && caixa.height < 44; })
         .map((el) => el.textContent.trim().slice(0, 30));
       return {
         scrollWidth: document.documentElement.scrollWidth,
