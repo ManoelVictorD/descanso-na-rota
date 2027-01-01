@@ -23,6 +23,8 @@ jobs:
         run: npm run typecheck
       - name: Testes
         run: npm test
+      - name: Injecao de falha de rede (latencia, corte, timeout)
+        run: npm run falha-rede
       - name: Gate estatico e frescor
         run: npm run check
       - name: Cobertura com threshold

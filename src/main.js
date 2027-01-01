@@ -7,7 +7,7 @@ let ultimo = null;
 function lerFormulario(){const dados={};for(const c of CAMPOS){const el=$(c);dados[c]=el?el.value:"";}return dados;}
 function preencher(dados){for(const c of CAMPOS){const el=$(c);if(el&&dados[c]!==undefined)el.value=dados[c];}}
 function textoEl(tag,texto,classe){const el=document.createElement(tag);el.textContent=texto;if(classe)el.className=classe;return el;}
-function mostrar(r){ultimo=r;$("vazio").hidden=true;$("painel").hidden=false;$("nota-numero").textContent=String(r.nota);
+function mostrar(r){ultimo=r;$("carregando").hidden=true;$("erro").hidden=true;$("resultado").setAttribute("aria-busy","false");$("vazio").hidden=true;$("painel").hidden=false;$("nota-numero").textContent=String(r.nota);
  $("classificacao").textContent=r.classificacao;$("resumo").textContent=r.resumo;
  $("barra-preenchida").style.width=r.nota+"%";
  const inv=$("inventario");inv.replaceChildren(...r.itens.map((i)=>textoEl("li",i.nome+": "+i.tipo)));
@@ -17,10 +17,26 @@ function mostrar(r){ultimo=r;$("vazio").hidden=true;$("painel").hidden=false;$("
  progresso();$("estado").textContent="Estado: análise concluída localmente. "+r.resumo;}
 function progresso(){const caixas=[...document.querySelectorAll("#roteiro input")];const feitos=caixas.filter((c)=>c.checked).length;
  $("progresso").textContent=caixas.length?"Progresso do roteiro: "+feitos+" de "+caixas.length+" passos.":"";}
-function analisarAgora(){try{mostrar(nucleo.analisar(lerFormulario()));}catch(erro){$("estado").textContent="Estado: erro ao analisar. "+String(erro.message||erro);}}
+function analisarAgora(){
+ const dados=lerFormulario();
+ $("erro").hidden=true;$("vazio").hidden=true;$("painel").hidden=true;
+ $("carregando").hidden=false;$("resultado").setAttribute("aria-busy","true");
+ $("estado").textContent="Estado: carregando a análise da escala, sem enviar dado algum.";
+ // Um quadro de respiro para o estado carregando ser percebido e o
+ // skeleton ocupar o lugar do veredito, sem salto de layout.
+ requestAnimationFrame(()=>setTimeout(()=>{
+  try{mostrar(nucleo.analisar(dados));}
+  catch(erro){$("carregando").hidden=true;$("resultado").setAttribute("aria-busy","false");
+   $("erro").hidden=false;
+   $("erro-detalhe").textContent="Erro ao analisar esta escala: "+String(erro.message||erro)+". Corrija os campos e use Tentar de novo; nenhum dado saiu desta página.";
+   $("estado").textContent="Estado: erro na análise, recuperação disponível no botão Tentar de novo.";
+   $("tentar-de-novo").focus();}
+ },120));
+}
 document.querySelectorAll("[data-exemplo]").forEach((b)=>b.addEventListener("click",()=>{preencher(EXEMPLOS[b.dataset.exemplo]);analisarAgora();}));
 $("formulario").addEventListener("submit",(e)=>{e.preventDefault();analisarAgora();});
-$("limpar").addEventListener("click",()=>{$("painel").hidden=true;$("vazio").hidden=false;ultimo=null;$("estado").textContent="Estado: resultado limpo. Nenhum dado foi enviado a lugar algum.";});
+$("tentar-de-novo").addEventListener("click",()=>{$("erro").hidden=true;$("empresa").focus();});
+$("limpar").addEventListener("click",()=>{$("painel").hidden=true;$("carregando").hidden=true;$("erro").hidden=true;$("resultado").setAttribute("aria-busy","false");$("vazio").hidden=false;ultimo=null;$("estado").textContent="Estado: resultado limpo. Nenhum dado foi enviado a lugar algum.";});
 $("baixar").addEventListener("click",()=>{if(!ultimo)return;const blob=new Blob([nucleo.relatorioMarkdown(ultimo,new Date().toISOString().slice(0,10))],{type:"text/markdown"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="relatorio.md";a.click();URL.revokeObjectURL(a.href);});
 $("copiar").addEventListener("click",async()=>{if(!ultimo)return;try{await navigator.clipboard.writeText(nucleo.relatorioMarkdown(ultimo,new Date().toISOString().slice(0,10)));

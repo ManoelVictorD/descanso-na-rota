@@ -63,3 +63,23 @@ a{color:var(--primary)}
 .layout-estrada .topo{border-bottom:14px dashed var(--accent)}
 @media (max-width:640px){.bloco{padding:var(--s2)}.barra-linha{grid-template-columns:1fr}.nota{font-size:2.4rem}table{font-size:0.82rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.carregando,.erro{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s2);min-height:var(--s4)}
+.erro{border-left:var(--s1) solid var(--danger)}
+.skeleton{display:grid;gap:var(--s1)}
+.skeleton span{display:block;height:var(--s2);border-radius:var(--radius);background:var(--line)}
+.skeleton span:nth-child(2){width:72%}
+.skeleton span:nth-child(3){width:48%}
+@media (forced-colors: active){
+ body,.bloco,.caso,.grade-cartoes article,.kpi{background:Canvas;color:CanvasText}
+ button,input,select,textarea{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}
+ .primario,.mapa-grade button[aria-pressed="true"]{background:Highlight;color:HighlightText}
+ a{color:LinkText}
+ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.pular:focus{outline:solid Highlight;outline-offset:2px}
+ .achados li,.manifesto li,.carregando,.erro{border:1px solid CanvasText}
+ .achados .alta,.achados .media,.achados .baixa,.erro{border-left:var(--s1) solid Highlight}
+ .barra{border:1px solid CanvasText;background:Canvas}
+ .barra span{background:Highlight}
+ .skeleton span{background:GrayText}
+ .nota,.kpi strong,.selo,.ajuda,.estado,.progresso,.rodape{color:CanvasText}
+}

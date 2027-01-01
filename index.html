@@ -52,8 +52,10 @@
 <p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando análise. Nenhum dado foi enviado a lugar algum.</p>
 </section>
 <section class="bloco" aria-labelledby="titulo-extra"><h2 id="titulo-extra">Escala da frota</h2><div id="extra-conteudo" class="grade-cartoes"></div></section>
-<section class="bloco" aria-labelledby="titulo-resultado" id="resultado">
+<section class="bloco" aria-labelledby="titulo-resultado" id="resultado" aria-busy="false">
 <h2 id="titulo-resultado">Veredito, achados e roteiro</h2>
+<div id="carregando" class="carregando" hidden role="status" aria-label="Carregando a análise da escala"><p><strong>Conferindo descanso, pausa e janela da PRF...</strong></p><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<div id="erro" class="erro" hidden role="alert"><p><strong>Não foi possível concluir a análise.</strong></p><p id="erro-detalhe">Confira os campos da escala e tente de novo. Nenhum dado saiu desta página.</p><button type="button" id="tentar-de-novo">Tentar de novo</button></div>
 <div id="vazio" class="vazio"><p><strong>Nenhuma análise ainda.</strong></p><p>Use um exemplo pronto ou preencha os campos. O resultado mostra nota, itens conferidos, achados por severidade e roteiro na ordem de execução.</p></div>
 <div id="painel" hidden>
 <div class="nota-linha"><div class="nota" aria-label="Nota da análise"><span id="nota-numero">-</span><small>/100</small></div>

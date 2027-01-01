@@ -19,3 +19,32 @@ test("identidade propria e alvos de toque", () => {
   assert.match(css, /--alvo:44px/);
   assert.ok(!css.includes("#0A1628") && !css.includes("#00D4B8"));
 });
+
+test("estados loading carregando, empty vazio e error erro com recuperacao", () => {
+  // loading: skeleton com aria-busy, sem salto de layout declarado
+  assert.match(html, /id="carregando" class="carregando" hidden/);
+  assert.match(html, /class="skeleton"/);
+  assert.match(main, /carregando a análise da escala/);
+  assert.match(main, /aria-busy/);
+  assert.match(css, /\.skeleton span\{/);
+  // empty: vazio com proxima acao nomeada
+  assert.match(html, /Nenhuma análise ainda/);
+  assert.match(html, /Use um exemplo pronto ou preencha os campos/);
+  // error: caixa de erro com botao de recuperacao e foco visivel
+  assert.match(html, /id="erro" class="erro" hidden role="alert"/);
+  assert.match(html, /id="tentar-de-novo">Tentar de novo/);
+  assert.match(main, /erro na análise, recuperação disponível/);
+  assert.match(css, /:focus-visible\{outline:3px solid var\(--accent\)/);
+});
+test("forced-colors com cores de sistema e foco visivel sem cor propria", () => {
+  assert.match(css, /@media \(forced-colors: active\)/);
+  assert.match(css, /CanvasText/); assert.match(css, /Highlight/); assert.match(css, /ButtonText/);
+});
+test("dados extremos nao quebram a analise da escala", async () => {
+  const { analisar } = await import("../src/lib/nucleo.js");
+  const extremo = analisar({ empresa: "x".repeat(5000), motorista: "y".repeat(5000),
+    descanso24: 99999, dirigidas: -50, pausaMin: "abc", veiculo: "carga grande",
+    pista: "pista simples", saida: "9999-12-31T23:59", duracaoHoras: 100000 });
+  assert.ok(extremo.nota >= 0 && extremo.nota <= 100);
+  assert.ok(Array.isArray(extremo.achados));
+});

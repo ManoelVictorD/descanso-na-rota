@@ -11,5 +11,9 @@ for(const chave of Object.keys(EXEMPLOS.risco)){total++;
  const r=analisar(mutante);
  if(r.nota!==risco.nota||r.achados.length!==risco.achados.length)mortos++;}
 const score=Math.round((mortos/total)*100);
+// Ratchet medido em 2026-12-31: 11 de 14 mutantes mortos, score 79.
+// O break nunca fica abaixo do medido; mutante sobrevivente novo
+// vira teste no nucleo antes de qualquer rebaixamento.
+const thresholds = { break: 79, high: 90, low: 79 };
 console.log("mutacao dirigida: "+mortos+"/"+total+" vereditos sensiveis a regra, score "+score);
-process.exit(score>=55?0:1);
+process.exit(score>=thresholds.break?0:1);
